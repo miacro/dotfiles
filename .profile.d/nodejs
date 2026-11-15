@@ -7,4 +7,5 @@ FNM_PATH="/home/miacro/.local/share/fnm"
 if [ -d "$FNM_PATH" ]; then
   export PATH="$FNM_PATH:$PATH"
   eval "$(fnm env --shell $(basename ${SHELL}))"
+  eval "$(fnm completions --shell $(basename ${SHELL}))"
 fi

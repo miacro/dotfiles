@@ -11,7 +11,7 @@ env_names=(
     proxy/v2raya
     desktop/im
     desktop/xresources
-    nvm
+    nodejs
 )
 
 for fn in "${env_names[@]}";

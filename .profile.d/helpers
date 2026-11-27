@@ -1,0 +1,63 @@
+myself_update_paths() {
+  prefix=$1
+  export LIBRARY_PATH=${prefix}/lib:${prefix}/lib64:${LIBRARY_PATH}
+  export LD_LIBRARY_PATH=${prefix}/lib:${prefix}/lib64:${LD_LIBRARY_PATH}
+  export C_INCLUDE_PATH=${prefix}/include:${C_INCLUDE_PATH}
+  export CPLUS_INCLUDE_PATH=${prefix}/include:${C_INCLUDE_PATH}
+  export PATH=${prefix}/bin:${PATH}
+  export MANPATH=${prefix}/share/man:${MANPATH}
+  export INFOPATH=${prefix}/share/info:${INFOPATH}
+}
+
+myself_find_paths() {
+  prefix=$1
+  echo $(find -L ${prefix} \
+              -regex "$(realpath ${prefix}).*/bin" \
+              -type d \
+              -printf %p:)
+}
+
+
+myself_is_login_shell() {
+    if [ -n "${BASH_VERSION:-}" ]; then
+        shopt -q login_shell
+    elif [ -n "${ZSH_VERSION:-}" ]; then
+        [[ -o login ]]
+    else
+        case "$0" in
+            -*) return 0 ;;
+            *)  return 1 ;;
+        esac
+    fi
+}
+
+myself_is_profile_loaded() {
+    local name="${1:-ALL}"
+
+    case "$name" in
+        *[!a-zA-Z0-9_]*) return 1 ;;
+    esac
+
+    eval '[ -n "${MYSELF_PROFILE_LOADED_GLOBAL_'"$name"':-}" ]'
+}
+
+myself_is_profile_loaded_locally() {
+    local name="${1:-ALL}"
+
+    case "$name" in
+        *[!a-zA-Z0-9_]*) return 1 ;;
+    esac
+
+    eval '[ "${MYSELF_PROFILE_LOADED_LOCAL_'"$name"':-}" = "$$" ]'
+}
+
+myself_mark_profile_loaded() {
+    local name="${1:-ALL}"
+
+    case "$name" in
+        *[!a-zA-Z0-9_]*) return 1 ;;
+    esac
+
+    eval "MYSELF_PROFILE_LOADED_LOCAL_$name=\$\$"
+    export "MYSELF_PROFILE_LOADED_GLOBAL_$name=$$"
+}

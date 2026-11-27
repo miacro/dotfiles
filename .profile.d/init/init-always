@@ -1,5 +1,5 @@
-
 env_names=(
+    common
     proxy/proxyswitch
 )
 

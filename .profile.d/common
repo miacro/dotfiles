@@ -1,0 +1,6 @@
+export EDITOR="vim"
+alias grep='grep --color=auto --exclude-dir=node_modules --exclude-dir=.cvs --exclude-dir=.git --exclude-dir=.hg --exclude-dir=.svn'
+
+if [ -f /etc/profile.d/autojump.sh ]; then
+  . /etc/profile.d/autojump.sh
+fi

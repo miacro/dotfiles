@@ -1,5 +1,7 @@
 env_names=(
+    helpers
     common
+    ssh
     proxy/proxyswitch
 )
 

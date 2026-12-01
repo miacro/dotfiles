@@ -1,0 +1,23 @@
+ssh_copy_terminfo() (
+    if [ "$#" -eq 0 ]; then
+        printf '%s\n' \
+            'Usage: ssh_copy_terminfo [ssh-options] destination' >&2
+        return 1
+    fi
+
+    if [ -z "${TERM:-}" ]; then
+        printf '%s\n' 'TERM is not set.' >&2
+        return 1
+    fi
+
+    _ssh_terminfo_data=$(infocmp -x "$TERM") || return 1
+
+    printf '%s\n' "$_ssh_terminfo_data" |
+        command ssh -T "$@" '
+            _ssh_tmpfile=$(mktemp "${TMPDIR:-/tmp}/terminfo.XXXXXXXXXX") || exit 1
+            trap '\''rm -f "$_ssh_tmpfile"'\'' 0
+
+            cat > "$_ssh_tmpfile" || exit 1
+            tic -x -o "$HOME/.terminfo" "$_ssh_tmpfile"
+        '
+)

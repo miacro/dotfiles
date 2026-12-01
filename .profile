@@ -1,5 +1,4 @@
 #!/bin/sh
-. ~/.profile.d/helpers
 
 if [ -f ~/.profile.d/init/init-always ]; then
   . ~/.profile.d/init/init-always

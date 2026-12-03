@@ -357,7 +357,7 @@ def main():
                 echo_log("    {}_proxy -> {}".format(scheme, redact_proxy_url(proxy)))
 
             # Calling our isolated connectivity function
-            success, details = check_connectivity()
+            success, details = check_connectivity(timeout=300)
             if success is None:
                 msg = color_text(
                     "Not tested ({})".format(details), color_code="warning"
